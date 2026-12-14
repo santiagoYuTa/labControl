@@ -1,0 +1,48 @@
+.btn { min-height: 44px; padding: .6rem 1.2rem; border: 2px solid transparent; border-radius: 99px; cursor: pointer; font: inherit; font-weight: 600;
+  color: #fff; background: linear-gradient(100deg, var(--rojo-vivo), #9d0b12); }
+.btn:hover { filter: brightness(1.1); box-shadow: 0 4px 16px #e3141e55; }
+.btn.linea, .btn.texto { background: var(--campo-bg); color: var(--rojo-oscuro); border-color: var(--rojo-vivo); }
+.btn.texto { border-color: transparent; text-decoration: underline; background: transparent; }
+.btn.azul { background: #1d4ed8; }
+form { display: grid; gap: 12px; }
+.campo { display: grid; gap: 4px; font-size: .9rem; font-weight: 600; min-width: 0; }
+input:not([type=radio]):not([type=checkbox]), select, textarea { width: 100%; min-height: 44px; padding: .55rem .8rem; font: inherit; font-size: 1rem;
+  border: 1.5px solid var(--borde); border-radius: 12px; background: var(--campo-bg); color: var(--texto); }
+fieldset { border: 0; padding: 0; margin: 0; min-width: 0; } legend { font-weight: 600; margin-bottom: 8px; }
+.rejilla, .filtros { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); align-items: end; }
+.panel, .tarjeta { background: var(--superficie); border: 1px solid var(--borde); border-radius: 22px; padding: 18px; margin-bottom: 16px; box-shadow: var(--sombra); min-width: 0; }
+
+/* ===== Semáforo: se ilumina en su color con hover, toque, foco o selección ===== */
+.verde { --c: #16a34a; --t: #fff; } .azul { --c: #2563eb; --t: #fff; }
+.amarillo { --c: #facc15; --t: #221b00; } .rojo { --c: #dc2626; --t: #fff; }
+.semaforo { display: grid; gap: 10px; }
+.luz { position: relative; cursor: pointer; border: 2px solid var(--c); background: var(--campo-bg); color: var(--texto); transition: .18s; -webkit-tap-highlight-color: transparent; }
+.semaforo .luz { display: grid; gap: 2px; padding: 14px 18px 14px 48px; border-radius: 40px; background: linear-gradient(90deg, var(--c) 0 34px, var(--campo-bg) 90px); }
+.semaforo input { position: absolute; left: 12px; top: 50%; translate: 0 -50%; width: 18px; height: 18px; accent-color: #111; }
+.semaforo.vertical { grid-template-columns: repeat(3, 1fr); }
+.semaforo.vertical legend { grid-column: 1 / -1; }
+.semaforo.vertical .luz { min-height: 250px; justify-items: center; align-content: space-between; padding: 18px 4px 40px; background: linear-gradient(180deg, var(--c) 0 20%, var(--campo-bg) 75%); }
+.semaforo.vertical input { position: static; translate: none; }
+.semaforo.vertical strong { writing-mode: vertical-rl; rotate: 180deg; }
+.luz.tocada, .luz:focus-within, .luz:focus-visible, .semaforo .luz:has(input:checked) { background: var(--c); color: var(--t); box-shadow: 0 0 22px 4px var(--c); }
+@media (hover: hover) { .luz:hover { background: var(--c) !important; color: var(--t); box-shadow: 0 0 22px 4px var(--c); } }
+.luz.tocada { background: var(--c) !important; }
+.semaforo .luz:has(input:checked) { background: var(--c); outline: 3px solid var(--texto); }
+.insignia { display: inline-block; padding: 3px 10px; border-radius: 99px; background: var(--c); color: var(--t); font-size: .75rem; font-weight: 700; }
+.insignia.verde { background: #15803d; }
+
+.avatar { display: inline-grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; object-fit: cover; font-size: 1.8rem; background: var(--campo-bg); border: 2px solid var(--rojo-vivo); }
+.avatares { display: flex; flex-wrap: wrap; gap: 8px; }
+.avatares label { cursor: pointer; display: inline-flex; flex-direction: column; align-items: center; gap: 2px; font-size: .75rem; }
+.avatares input { position: absolute; opacity: 0; }
+.avatares input:checked + .avatar { box-shadow: 0 0 0 4px var(--rojo-vivo); background: var(--resalte); }
+.avatares input:focus-visible + .avatar { outline: 3px solid #3b82f6; outline-offset: 4px; }
+.checks { display: flex; flex-wrap: wrap; gap: 10px; }
+#avisos { position: fixed; left: 16px; right: 16px; bottom: 16px; z-index: 5; display: grid; justify-items: end; pointer-events: none; }
+.aviso { margin: 6px 0 0; padding: 12px 18px; border-radius: 12px; background: #14532d; color: #fff; max-width: 420px; }
+.aviso.error { background: #7f1d1d; }
+dialog { width: min(560px, calc(100% - 24px)); max-height: 90vh; border: 2px solid var(--rojo-vivo); border-radius: 22px; padding: 20px; background: var(--superficie); color: var(--texto); }
+dialog::backdrop { background: #2a0507aa; } dialog > .btn { margin-top: 14px; }
+dt { font-weight: 700; } dd { margin: 0 0 8px; }
+.vacio { color: var(--suave); }
+.oculto { display: none !important; }

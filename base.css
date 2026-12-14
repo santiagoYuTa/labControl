@@ -1,0 +1,34 @@
+:root {
+  --rojo-vivo: #e6121e;
+  --rojo-oscuro: #9d0b12;
+  --texto: #1f1416;
+  --suave: #6b5a5d;
+  --borde: #efd3d5;
+  --superficie: #ffffffee;
+  --campo-bg: #ffffff;
+  --fondo-body: linear-gradient(160deg, #fff 45%, #ffe3e4 78%, #ff9a9e) fixed, #fff;
+  --cabecera-bg: linear-gradient(100deg, #fff 150px, #ffd5d7 220px, var(--rojo-vivo) 60%, var(--rojo-oscuro));
+  --sombra: 0 10px 30px #9d0b1214;
+  --resalte: #ffe3e4;
+}
+:root[data-theme="dark"] {
+  --rojo-vivo: #ef4444;
+  --rojo-oscuro: #fca5a5;
+  --texto: #f1f5f9;
+  --suave: #94a3b8;
+  --borde: #2b3544;
+  --superficie: #141b26f2;
+  --campo-bg: #0f151f;
+  --fondo-body: linear-gradient(160deg, #090d14 45%, #16121c 78%, #2a1219) fixed, #090d14;
+  --cabecera-bg: linear-gradient(100deg, #111827 150px, #29151c 240px, #991b1b 70%, #450a0a);
+  --sombra: 0 10px 30px #00000066;
+  --resalte: #29161b;
+}
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; font-family: system-ui, "Segoe UI", sans-serif; color: var(--texto);
+  background: var(--fondo-body); transition: background .2s ease, color .2s ease; }
+h1 { font-size: 1.5rem; margin: .2rem 0; }
+h2 { font-size: 1.15rem; margin-top: 0; color: var(--rojo-oscuro); }
+#app { max-width: 1200px; margin: auto; padding: 16px; }
+img { max-width: 100%; }
+:focus-visible { outline: 3px solid #3b82f6; outline-offset: 2px; }

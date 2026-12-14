@@ -1,0 +1,47 @@
+/* Mobile first */
+.acceso { display: grid; gap: 16px; max-width: 460px; margin: auto; }
+.marca { text-align: center; font-weight: 800; font-size: 1.2rem; color: var(--rojo-oscuro); }
+.marca img { width: 140px; }
+.tarjeta { text-align: center; border-top: 8px solid var(--rojo-vivo); }
+.tarjeta form { text-align: left; } .tarjeta p { color: var(--suave); }
+#cabecera:not(:empty) { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 16px;
+  background: var(--cabecera-bg); border-bottom: 3px solid var(--rojo-vivo); }
+.logo { display: flex; align-items: center; gap: 8px; color: var(--rojo-oscuro); } .logo img { width: 48px; }
+.controles-cab { display: flex; align-items: center; gap: 8px; }
+nav { order: 3; width: 100%; display: flex; gap: 6px; overflow-x: auto; padding: 3px; }
+.pestana { min-height: 40px; padding: 6px 14px; border: 0; border-radius: 99px; background: var(--campo-bg); color: var(--rojo-oscuro); font: inherit; font-weight: 600; cursor: pointer; white-space: nowrap; }
+.pestana[aria-current] { background: #3d0508; color: #fff; }
+.perfil { position: relative; } .perfil summary { list-style: none; cursor: pointer; }
+.perfil > div { position: absolute; right: 0; z-index: 4; width: 240px; padding: 12px; background: var(--campo-bg); color: var(--texto); border: 1px solid var(--borde); border-radius: 14px; box-shadow: 0 8px 24px #0004; }
+.columnas { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); }
+.columnas > :first-child { order: 2; }
+.lateral ul { list-style: none; padding: 0; max-height: 520px; overflow: auto; }
+.lateral li { padding: 6px 0; border-bottom: 1px solid var(--borde); overflow-wrap: anywhere; }
+.lateral li button { display: flex; justify-content: space-between; gap: 6px; width: 100%; min-height: 40px; align-items: center; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+.bienvenida { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+.leyenda { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; list-style: none; }
+.sala { margin-top: 16px; }
+.mesas { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); }
+.estacion { display: grid; gap: 4px; justify-items: center; padding: 12px 6px; border-radius: 16px; border-bottom-width: 10px; font: inherit; }
+.ticket { border: 1px solid var(--borde); border-left: 6px solid var(--rojo-vivo); border-radius: 14px; padding: 14px; margin-bottom: 12px; overflow-wrap: anywhere; }
+.acciones { display: flex; flex-wrap: wrap; gap: 6px; }
+output { display: block; margin: 14px 0; padding: 14px; border-radius: 14px; background: var(--resalte); font-weight: 700; }
+.horario-celda { font-size: .78rem; line-height: 1.25; }
+.horario-bloque { background: var(--resalte); border: 1px solid var(--borde); border-radius: 8px; padding: 4px 6px; margin-bottom: 4px; }
+/* Tablas como tarjetas en teléfono */
+table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: .9rem; }
+thead { display: none; }
+tr { display: block; border: 1px solid var(--borde); border-radius: 12px; padding: 8px; margin-bottom: 8px; }
+td { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 8px; padding: 4px; overflow-wrap: anywhere; }
+td::before { content: attr(data-col); font-weight: 700; }
+@media (min-width: 860px) {
+  .columnas { grid-template-columns: 310px minmax(0, 1fr); align-items: start; }
+  .columnas > :first-child { order: 0; }
+  nav { order: 0; width: auto; }
+  thead { display: table-header-group; } tr { display: table-row; }
+  th, td { display: table-cell; text-align: left; padding: 9px; border-bottom: 1px solid var(--borde); vertical-align: top; }
+  td::before { content: none; }
+  .tabla { overflow-x: auto; }
+  body.publico .acceso { max-width: 900px; grid-template-columns: 1fr 460px; align-items: center; min-height: 90vh; }
+  .marca img { width: 280px; }
+}
