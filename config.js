@@ -1,6 +1,6 @@
 /* Catálogos y configuración. */
 'use strict';
-const LOGO = 'assets/logo.png';
+const LOGO = 'logo.png';
 
 /* Dominios institucionales permitidos en registro y login */
 const DOMINIOS_INSTITUCIONALES = [
